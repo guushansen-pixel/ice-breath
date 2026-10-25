@@ -8,7 +8,7 @@ eigenes Projekt.
 
 ## Download
 
-Aktuelle signierte Release-APK: [ice-breath-1.6.apk](dist/ice-breath-1.6.apk)
+Aktuelle signierte Release-APK: [ice-breath-1.7.apk](dist/ice-breath-1.7.apk)
 (v1.6, versionCode 6). Aufs Handy kopieren und dort antippen - die
 Installation aus unbekannten Quellen muss dafuer erlaubt sein.
 

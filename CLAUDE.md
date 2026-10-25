@@ -103,3 +103,8 @@ v1.6 (2026-10-13): Breath-Hold-Kennzahl ist jetzt der Durchschnitt statt
 des Medians (Commit 533e0a5). Signierte Release-APK (versionCode 6) liegt
 unter `dist/ice-breath-1.6.apk` und ist im README verlinkt; per `aapt2`
 verifiziert: nur VIBRATE-Permission. Noch nicht auf dem Geraet getestet.
+
+v1.7 (code 7, 2026-10-25): Edge-to-Edge - `.screen` und `.session-top`
+polstern mit `var(--sat)` / `var(--sab)` statt `env(safe-area-inset-*)`
+(liefert im WebView 0); die Werte setzt seit diesem Tag das
+apk-builder-Template. APK unter `dist/ice-breath-1.7.apk`.
