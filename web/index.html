@@ -622,7 +622,12 @@
     if (wakeLock) { try { wakeLock.release(); } catch (e) {} wakeLock = null; }
   }
   document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'visible' && state.screen === 'session' && session) requestWakeLock();
+    if (document.visibilityState === 'visible' && state.screen === 'session' && session) {
+      requestWakeLock();
+      // Nach Anruf/App-Wechsel kann der AudioContext suspendiert sein -
+      // ohne resume() blieben die Toene fuer den Rest der Session stumm.
+      if (audioCtx && audioCtx.state !== 'running') { try { audioCtx.resume(); } catch (e) {} }
+    }
   });
 
   // ---------- Confirm dialog ----------
