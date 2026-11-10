@@ -108,3 +108,8 @@ v1.7 (code 7, 2026-10-25): Edge-to-Edge - `.screen` und `.session-top`
 polstern mit `var(--sat)` / `var(--sab)` statt `env(safe-area-inset-*)`
 (liefert im WebView 0); die Werte setzt seit diesem Tag das
 apk-builder-Template. APK unter `dist/ice-breath-1.7.apk`.
+
+
+v1.8 (code 8, 2026-11-10), Ergebnis der Code-Durchsicht: Der AudioContext wird beim Zurueckkehren in die App geweckt (nach Anruf/App-Wechsel blieben die Toene sonst stumm). APK unter `dist/ice-breath-1.8.apk`. Neu gebaut mit dem
+apk-builder-Template vom selben Tag (Renderer-Absturz beendet die App nicht mehr).
+Am Geraet noch nicht getestet.
