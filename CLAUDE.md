@@ -1,5 +1,10 @@
 # Ice Breath
 
+> **Auslaufend:** Wim Hof lebt seit 2026-11-29 in [breathe-well](../breathe-well)
+> (v2.0). v1.9 ist die letzte Version und dient nur noch dem Datenumzug.
+> Neue Funktionen nur noch in breathe-well. Nach Daniels Geraetetest
+> (Import geklappt) wird dieses Projekt stillgelegt.
+
 Offline Android-App fuer die Wim-Hof-Atemmethode, reine Web-App in einer
 Datei, die per [apk-builder](../apk-builder) zur APK wird. Details zu
 Datenmodell, Leaderboards/Streak-Logik, Timer-Engine stehen in
@@ -109,6 +114,15 @@ polstern mit `var(--sat)` / `var(--sab)` statt `env(safe-area-inset-*)`
 (liefert im WebView 0); die Werte setzt seit diesem Tag das
 apk-builder-Template. APK unter `dist/ice-breath-1.7.apk`.
 
+
+v1.9 (code 9, 2026-11-29): Einstellungen → "Daten fuer Breathe Well
+kopieren" legt `ICEBREATH-EXPORT` + JSON aller `wimhof.*`-Daten in die
+Zwischenablage (Format siehe breathe-well README "Import aus Ice Breath");
+klappt das Kopieren nicht, erscheint der Text in einem markierbaren Feld.
+Aendert nichts an den Daten. Im Browser geprueft (beide Wege) und in
+Breathe Well erfolgreich importiert. APK unter `dist/ice-breath-1.9.apk`
+(Update ueber 1.8, gleiches Paket und gleicher Schluessel, die Daten
+bleiben). Testserver `ice-breath`, Port 8280.
 
 v1.8 (code 8, 2026-11-10), Ergebnis der Code-Durchsicht: Der AudioContext wird beim Zurueckkehren in die App geweckt (nach Anruf/App-Wechsel blieben die Toene sonst stumm). APK unter `dist/ice-breath-1.8.apk`. Neu gebaut mit dem
 apk-builder-Template vom selben Tag (Renderer-Absturz beendet die App nicht mehr).

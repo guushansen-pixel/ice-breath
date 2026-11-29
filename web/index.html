@@ -355,6 +355,13 @@
       </div>
     </div>
 
+    <div class="card">
+      <div class="setting-label">Umzug nach Breathe Well</div>
+      <button class="secondary" id="btn-export-breathewell" style="width:100%">Daten für Breathe Well kopieren</button>
+      <p class="subtitle" id="export-status" style="margin:10px 0 0">Kopiert Verlauf, Bestenlisten, Abzeichen, Kälte-Bestzeit und Einstellungen. In Breathe Well unter Einstellungen → „Ice-Breath-Daten übernehmen“ einfügen. Hier wird nichts gelöscht.</p>
+      <textarea id="export-fallback" readonly style="display:none; width:100%; min-height:120px; margin-top:10px; font-family:monospace; font-size:0.75em; background:var(--bg); color:var(--fg); border:1px solid var(--border); border-radius:10px; padding:8px; -webkit-user-select:text; user-select:text;"></textarea>
+    </div>
+
     <button class="secondary" id="btn-open-safety-from-settings">Sicherheitshinweise anzeigen</button>
     <div style="height:10px"></div>
     <button class="secondary danger" id="btn-clear-history">Verlauf &amp; Bestenlisten löschen</button>
@@ -1053,6 +1060,48 @@
       sessions = []; badgesSeen = [];
       persistSessions(); persistBadgesSeen();
       renderHistory(); renderHome();
+    });
+  });
+
+  // ---------- Export nach Breathe Well (v1.9) ----------
+  // Wim Hof lebt kuenftig in Breathe Well. Das ist ein anderes APK-Paket mit
+  // eigenem localStorage, deshalb gehen die Daten als Text ueber die
+  // Zwischenablage: "ICEBREATH-EXPORT" + JSON aller wimhof.*-Keys. Breathe
+  // Well dedupliziert per Session-id; hier wird nichts veraendert.
+  function buildExportText() {
+    var data = {
+      app: 'icebreath', version: 1, exportedAt: Date.now(),
+      settings: settings, sessions: sessions, badgesSeen: badgesSeen, coldBestMs: coldBestMs,
+      onboardingAccepted: loadJSON('wimhof.onboardingAccepted.v1', null) === '1'
+    };
+    return 'ICEBREATH-EXPORT\n' + JSON.stringify(data);
+  }
+  function copyText(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.opacity = '0'; ta.style.userSelect = 'text';
+    document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    if (!ok && navigator.clipboard) { navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); }); return; }
+    done(ok);
+  }
+  document.getElementById('btn-export-breathewell').addEventListener('click', function () {
+    var text = buildExportText();
+    var status = document.getElementById('export-status');
+    var fallback = document.getElementById('export-fallback');
+    copyText(text, function (ok) {
+      if (ok) {
+        fallback.style.display = 'none';
+        status.textContent = '✓ ' + sessions.length + ' Sessions kopiert. Jetzt Breathe Well öffnen → Einstellungen → „Ice-Breath-Daten übernehmen“ → einfügen.';
+      } else {
+        fallback.value = text;
+        fallback.style.display = 'block';
+        status.textContent = 'Automatisches Kopieren ging nicht. Text unten lange drücken → Alles auswählen → Kopieren.';
+      }
     });
   });
 

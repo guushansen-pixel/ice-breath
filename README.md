@@ -8,8 +8,14 @@ eigenes Projekt.
 
 ## Download
 
-Aktuelle signierte Release-APK: [ice-breath-1.8.apk](dist/ice-breath-1.8.apk)
-(v1.6, versionCode 6). Aufs Handy kopieren und dort antippen - die
+Aktuelle signierte Release-APK: [ice-breath-1.9.apk](dist/ice-breath-1.9.apk)
+(v1.9, versionCode 9).
+
+**Umzug:** Wim Hof steckt seit 2026-11-29 in [breathe-well](../breathe-well)
+(v2.0). Ice Breath 1.9 ist die letzte Version: Einstellungen → "Daten für
+Breathe Well kopieren", dann in Breathe Well → Einstellungen →
+"Ice-Breath-Daten übernehmen" einfügen. Ice Breath wird nach dem Gerätetest
+stillgelegt. Aufs Handy kopieren und dort antippen - die
 Installation aus unbekannten Quellen muss dafuer erlaubt sein.
 
 ## Bauen
